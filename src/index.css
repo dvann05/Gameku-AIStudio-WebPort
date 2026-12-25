@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/assets/cinzel.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/assets/plus_jakarta_sans.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-ivory: #FFFAF0;
+  --surface-parchment: #FBF2DC;
+  --surface-card: #F3E4C1;
+  --surface-card-soft: #E9D7AD;
+  --border-oak: #C9A063;
+  --gold-sovereign: #B87B14;
+  --gold-dark: #8C5808;
+  --gold-soft: #EED9A4;
+  --emerald: #1F8A52;
+  --emerald-dark: #146339;
+  --emerald-soft: #D7EEDC;
+  --turquoise: #167B9E;
+  --violet: #7042C4;
+  --terracotta: #C45B2D;
+  --crimson: #C93838;
+  --ink-primary: #3A2414;
+  --ink-muted: #6B4D33;
+  --ink-subtle: #8F6F50;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Custom parchment scrollbar for modal panels */
+.parchment-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(201, 160, 99, 0.18);
+  border-radius: 999px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(140, 88, 8, 0.45);
+  border-radius: 999px;
+}
+.parchment-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 88, 8, 0.7);
+}
