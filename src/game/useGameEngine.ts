@@ -1875,8 +1875,13 @@ export function useGameEngine(initialSave: PlayerSave) {
     let regenAccum = 0;
     let autosaveAccum = 0;
 
+    const TARGET_STEP_MS = 1000 / 30;
     const step = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      if (now - lastTime < TARGET_STEP_MS - 1) {
+        rafId = requestAnimationFrame(step);
+        return;
+      }
+      const dt = Math.min(0.06, (now - lastTime) / 1000);
       lastTime = now;
       const sim = simRef.current;
       const cur = saveRef.current;
@@ -2263,9 +2268,9 @@ export function useGameEngine(initialSave: PlayerSave) {
         }
       }
 
-      // Periodic HUD sync (~10fps)
+      // Periodic HUD sync (~5fps to keep UI smooth and lightweight)
       hudSyncAccum += dt;
-      if (hudSyncAccum >= 0.12) {
+      if (hudSyncAccum >= 0.20) {
         hudSyncAccum = 0;
         setHudTick((t) => (t + 1) % 100000);
       }

@@ -67,9 +67,11 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({ simRef, save, onCanvas
     if (!ctx) return;
 
     let rafId = 0;
+    let lastRenderMs = 0;
+    const TARGET_FRAME_MS = 1000 / 30;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = window.innerWidth;
       const h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
@@ -372,7 +374,12 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({ simRef, save, onCanvas
       );
     };
 
-    const render = () => {
+    const render = (now: number) => {
+      if (now - lastRenderMs < TARGET_FRAME_MS - 1) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+      lastRenderMs = now;
       const sim = simRef.current;
       const cur = saveRef.current;
       const w = window.innerWidth;
